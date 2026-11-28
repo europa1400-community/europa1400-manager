@@ -23,7 +23,10 @@ No installation needed: download and start. The manager finds Steam and GOG inst
 - **Game settings**: display mode, sound, multiplayer name and address, and every other game.ini value, without
   starting the game. Repairs the game's paths after moving the game folder.
 - **Savegames**: back up and restore with one click.
-- **Start the game** with the Direct3D 8 or the classic renderer.
+- **Start the game** with the Direct3D 8 or the classic renderer. When the installed patch loader includes the native
+  launch bridge, Play loads enabled executable mods before gameplay. The manager can close after startup. Starting from
+  an ordinary game shortcut bypasses executable mods; server patches still activate when hosting.
+  If Windows requires administrator privileges for the game, the launcher uses the standard UAC prompt.
 - German and English.
 
 Questions or problems: [Discord](https://discord.gg/jB9HYY8DpT) or
