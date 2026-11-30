@@ -56,6 +56,10 @@ TEXTS: dict[str, dict[str, str]] = {
         "en": "No game executable found in {path}.",
         "de": "Keine Spieldatei in {path} gefunden.",
     },
+    "error.game_loader_missing": {
+        "en": "Enabled game mods require a newer patch loader. Update or reinstall e1400patch in the Patches tab.",
+        "de": "Aktive Spiel-Mods benötigen einen neueren Patch-Loader. Aktualisiere oder installiere e1400patch im Reiter Patches erneut.",
+    },
     "error.launch_failed": {
         "en": "{exe} could not be started: {error}",
         "de": "{exe} konnte nicht gestartet werden: {error}",

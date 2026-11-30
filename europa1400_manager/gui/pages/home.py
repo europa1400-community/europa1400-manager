@@ -111,9 +111,7 @@ class HomePage(Page):
             guessed = info.sources.get(key) != "hash"
             chips.addWidget(
                 Chip(
-                    tr(f"meta.{key}.{value}")
-                    if i18n.has(f"meta.{key}.{value}")
-                    else str(database.name_of(key, value)),
+                    tr(f"meta.{key}.{value}") if i18n.has(f"meta.{key}.{value}") else str(database.name_of(key, value)),
                     "muted" if guessed else "accent",
                     tr("ui.guessed") if guessed else tr("ui.exact"),
                 )
@@ -122,9 +120,7 @@ class HomePage(Page):
             Chip(
                 tr("ui.known_build") if info.exactly_known else tr("ui.unknown_build"),
                 "success" if info.exactly_known else "warning",
-                tr("ui.known_build_hint")
-                if info.exactly_known
-                else tr("ui.unknown_build_hint"),
+                tr("ui.known_build_hint") if info.exactly_known else tr("ui.unknown_build_hint"),
             )
         )
         chips.addStretch(1)
@@ -145,9 +141,7 @@ class HomePage(Page):
             buttons.addWidget(classic)
         folder = QPushButton(tr("ui.open_folder"))
         folder.setIcon(theme.icon("folder"))
-        folder.clicked.connect(
-            lambda: QDesktopServices.openUrl(QUrl.fromLocalFile(str(game.path)))
-        )
+        folder.clicked.connect(lambda: QDesktopServices.openUrl(QUrl.fromLocalFile(str(game.path))))
         buttons.addWidget(folder)
         buttons.addStretch(1)
         card.body.addLayout(buttons)
@@ -201,11 +195,7 @@ class HomePage(Page):
         title.setObjectName("CardTitle")
         card.body.addWidget(title)
         missing = [i for i in items if i.recommended and not i.done and i.available]
-        card.body.addWidget(
-            muted(
-                tr("ui.recommended_hint") if missing else tr("ui.recommended_complete")
-            )
-        )
+        card.body.addWidget(muted(tr("ui.recommended_hint") if missing else tr("ui.recommended_complete")))
         boxes: list[tuple[QCheckBox, recommendations.RecommendedItem]] = []
         for item in items:
             box = QCheckBox(_item_title(item))
@@ -219,11 +209,7 @@ class HomePage(Page):
             row.setSpacing(0)
             row.addWidget(box)
             label = item.reason if item.available else tr("ui.not_for_this_game_hint")
-            level = (
-                tr("ui.level_recommended")
-                if item.recommended
-                else tr("ui.level_optional")
-            )
+            level = tr("ui.level_recommended") if item.recommended else tr("ui.level_optional")
             done = f"  ·  {tr('ui.already_done')}" if item.done else ""
             note = muted(f"{level}{done}  ·  {label}")
             note.setContentsMargins(26, 0, 0, 6)
@@ -238,11 +224,7 @@ class HomePage(Page):
         for box, _ in boxes:
             box.toggled.connect(update_button)
         update_button()
-        apply.clicked.connect(
-            lambda: self._apply(
-                [i for b, i in boxes if b.isChecked() and b.isEnabled()]
-            )
-        )
+        apply.clicked.connect(lambda: self._apply([i for b, i in boxes if b.isChecked() and b.isEnabled()]))
         buttons = QHBoxLayout()
         buttons.addWidget(apply)
         buttons.addStretch(1)
@@ -261,9 +243,7 @@ class HomePage(Page):
             return await recommendations.apply(service, chosen, progress)
 
         def done(_: list[str]) -> None:
-            QMessageBox.information(
-                self, tr("ui.recommended_setup"), tr("ui.recommended_applied")
-            )
+            QMessageBox.information(self, tr("ui.recommended_setup"), tr("ui.recommended_applied"))
             self.state.patches_changed.emit()
 
         self.state.run(self, work, tr("ui.applying"), done)
@@ -277,9 +257,7 @@ class HomePage(Page):
         updates = [s for s in statuses if s.state.value == "update"]
         card = Card()
         card.body.addWidget(QLabel(f"<b>{tr('ui.patches')}</b>"))
-        card.body.addWidget(
-            muted(tr("ui.patch_summary", installed=len(installed), total=len(statuses)))
-        )
+        card.body.addWidget(muted(tr("ui.patch_summary", installed=len(installed), total=len(statuses))))
         if updates:
             card.body.addWidget(
                 Banner(
@@ -307,7 +285,7 @@ class HomePage(Page):
         assert game is not None
 
         async def work() -> None:
-            game.launch(renderer)
+            await asyncio.to_thread(game.launch, renderer)
 
         self.state.run(self, work)
 
@@ -318,10 +296,7 @@ def _item_title(item: recommendations.RecommendedItem) -> str:
         return item.title
     setting = item.setting
     for known in game_settings.SETTINGS:
-        if (
-            known.section.lower() == setting.section.lower()
-            and known.key.lower() == setting.key.lower()
-        ):
+        if known.section.lower() == setting.section.lower() and known.key.lower() == setting.key.lower():
             value = setting.value
             if known.kind == "bool":
                 value = tr("ui.on") if value not in ("0", "") else tr("ui.off")
